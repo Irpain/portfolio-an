@@ -1,0 +1,423 @@
+.educationSection {
+    padding: 100px 0;
+    min-height: 80vh;
+    position: relative;
+    background: linear-gradient(to bottom, transparent, rgba(10, 14, 26, 0.5));
+}
+
+.educationContainer {
+    width: 100%;
+}
+
+.sectionTitle {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4rem;
+    /* Animation */
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.6s ease-out;
+}
+
+.sectionTitle.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.bracket {
+    color: var(--neon-blue);
+}
+
+.slash {
+    color: var(--neon-magenta);
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* Education Column */
+.eduColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    position: relative;
+}
+
+/* Vertical timeline line */
+.eduColumn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 24px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--neon-purple), var(--neon-blue), transparent);
+    z-index: 0;
+}
+
+.eduCard {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--border-accent);
+    border-radius: 12px;
+    padding: 2.5rem;
+    position: relative;
+    z-index: 1;
+    margin-left: 50px;
+    transition: all 0.3s ease;
+    /* Entrance Animation */
+    opacity: 0;
+    transform: translateX(-40px);
+}
+
+.cardVisible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.eduCard:hover {
+    border-color: color-mix(in srgb, var(--border-accent) 30%, transparent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px color-mix(in srgb, var(--border-accent) 15%, transparent);
+    transform: translateX(5px);
+}
+
+.cardGlow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 100%;
+    background: var(--border-accent);
+    filter: blur(20px);
+    opacity: 0.3;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.eduCard:hover .cardGlow {
+    opacity: 0.6;
+}
+
+/* Timeline marker connecting line */
+.eduCard::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: -26px;
+    /* distance to the vertical line */
+    width: 26px;
+    height: 2px;
+    background: var(--border-accent);
+    z-index: 0;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.eduIconWrapper {
+    position: absolute;
+    top: 20px;
+    left: -50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    box-shadow: 0 0 15px color-mix(in srgb, var(--border-accent) 40%, transparent);
+    transform: translateX(-50%);
+    /* Center on the vertical line */
+    transition: all 0.3s ease;
+}
+
+.eduCard:hover .eduIconWrapper {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--border-accent) 80%, transparent);
+}
+
+.eduIcon {
+    font-size: 24px;
+}
+
+.cardHeader h3 {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.cardHeader h4 {
+    font-size: 18px;
+    color: var(--border-accent);
+    font-weight: 500;
+    margin: 0;
+}
+
+.metaInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.pill {
+    font-family: var(--font-jetbrains-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.location {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.gpaContainer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.gpaLabel {
+    font-size: 14px;
+    color: var(--neon-gold);
+}
+
+.gpaValue {
+    font-size: 20px;
+    color: var(--text-primary);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.coursesBlock {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 2px solid color-mix(in srgb, var(--text-secondary) 50%, transparent);
+}
+
+.coursesBlock p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.highlight {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-family: var(--font-rajdhani);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Certifications Column */
+.certColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.subTitle {
+    font-size: 24px;
+    color: var(--neon-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    padding-bottom: 1rem;
+    /* Animation */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+}
+
+.subTitle.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.certList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.certBadge {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(17, 24, 39, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    /* Animation */
+    opacity: 0;
+    transform: translateX(40px);
+}
+
+.badgeVisible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.certBadge:hover {
+    border-color: var(--cert-accent);
+    background: rgba(26, 31, 54, 0.8);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 0 15px color-mix(in srgb, var(--cert-accent) 20%, transparent);
+    transform: translateX(-5px);
+}
+
+.certIcon {
+    font-size: 32px;
+    filter: drop-shadow(0 0 8px var(--cert-accent));
+    z-index: 1;
+}
+
+.certInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 1;
+}
+
+.certInfo h4 {
+    font-size: 16px;
+    color: var(--text-primary);
+    margin: 0;
+    font-weight: 600;
+}
+
+.certInfo span {
+    font-size: 12px;
+    color: var(--cert-accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Subtle corner glow */
+.certBadge::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 60px;
+    height: 60px;
+    background: var(--cert-accent);
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0.1;
+    transition: opacity 0.3s ease;
+}
+
+.certBadge:hover::after {
+    opacity: 0.3;
+}
+
+@media (max-width: 1024px) {
+    .contentGrid {
+        gap: 2rem;
+        grid-template-columns: 1fr 300px;
+    }
+
+    .eduColumn::before {
+        left: 20px;
+    }
+
+    .eduCard {
+        margin-left: 40px;
+        padding: 2rem;
+    }
+
+    .eduIconWrapper {
+        width: 40px;
+        height: 40px;
+        left: -40px;
+    }
+
+    .eduIcon {
+        font-size: 20px;
+    }
+
+    .cardHeader h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .educationSection {
+        padding: 60px 0;
+    }
+
+    .sectionTitle {
+        font-size: 28px;
+    }
+
+    .contentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .eduColumn::before {
+        display: none;
+    }
+
+    .eduCard {
+        margin-left: 0;
+        padding: 1.5rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        border-top: 3px solid var(--border-accent);
+    }
+
+    .eduCard::before {
+        display: none;
+    }
+
+    .eduIconWrapper {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        margin-bottom: 1rem;
+        width: 40px;
+        height: 40px;
+        border-width: 1px;
+    }
+
+    .eduCard:hover .eduIconWrapper {
+        transform: scale(1.1);
+    }
+
+    .cardHeader {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .metaInfo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}

@@ -1,13 +1,19 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg-primary: #0A0E1A;
+  --bg-secondary: #0F1626;
+  --bg-surface: #1A1F36;
+  --neon-blue: #00E5FF;
+  --neon-purple: #B528FF;
+  --neon-magenta: #FF2A6D;
+  --neon-green: #05D5FF;
+  /* changed green to a more cyber-cyan for cohesion */
+  --neon-orange: #FF7B00;
+  --neon-gold: #F4D03F;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0B0C0;
+  --text-accent: #00E5FF;
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --anime-red: #E63946;
 }
 
 html,
@@ -17,9 +23,9 @@ body {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -35,8 +41,112 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.orbitron {
+  font-family: var(--font-orbitron), sans-serif;
+  font-style: italic;
+  /* Anime UI often uses slanted fonts for dynamism */
+  letter-spacing: 1px;
+}
+
+.rajdhani {
+  font-family: var(--font-rajdhani), sans-serif;
+}
+
+.jetbrains-mono,
+code {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* Manga Halftone Overlay */
+.bg-halftone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: radial-gradient(circle at center, #ffffff 1px, transparent 1.5px);
+  background-size: 8px 8px;
+  mix-blend-mode: overlay;
+}
+
+/* Background Grid Pattern - Parallax Layer 1 */
+.bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200vw;
+  height: 200vh;
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  z-index: -2;
+  animation: gridDrift 60s linear infinite;
+  pointer-events: none;
+  transform: translate(-50%, -50%) perspective(500px) rotateX(60deg);
+  /* Angled grid for speed / tech feel */
+  transform-origin: top center;
+}
+
+/* Glow Utilities */
+.glow-blue {
+  box-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+}
+
+.glow-magenta {
+  box-shadow: 0 0 40px rgba(255, 45, 149, 0.3);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 5%;
+  position: relative;
+  z-index: 10;
+}
+
+/* Remove default link outline for clean aesthetics but keep focus-visible */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--neon-blue);
+  outline-offset: 2px;
+}
+
+/* UI Shapes common in Anime UI */
+.clip-r-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+}
+
+.clip-l-top {
+  clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
+}
+
+.clip-angled {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.kanji-watermark {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 140px;
+  color: rgba(255, 255, 255, 0.03);
+  font-weight: 900;
+  z-index: 0;
+  pointer-events: none;
+  letter-spacing: -10px;
+  user-select: none;
 }

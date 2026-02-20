@@ -1,0 +1,384 @@
+.contactSection {
+    padding: 100px 0 0 0;
+    position: relative;
+    background: var(--bg-primary);
+}
+
+.contactContainer {
+    width: 100%;
+    padding-bottom: 100px;
+}
+
+.sectionTitle {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4rem;
+    text-align: center;
+    /* Animation */
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.6s ease-out;
+}
+
+.sectionTitle.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.bracket {
+    color: var(--neon-blue);
+}
+
+.slash {
+    color: var(--neon-magenta);
+}
+
+.contactWrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.infoSide {
+    flex: 1;
+    /* Animation */
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.6s ease-out 0.2s;
+}
+
+.slideRight {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.infoSide h3 {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.infoSide p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+}
+
+.contactMethods {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.methodCard {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.methodCard:hover {
+    background: rgba(26, 31, 54, 0.8);
+    border-color: var(--neon-blue);
+    transform: translateX(10px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+.methodIcon {
+    font-size: 24px;
+}
+
+.methodDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.methodLabel {
+    font-size: 12px;
+    color: var(--neon-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.methodValue {
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.socialLinks {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.socialBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.socialBtn:hover {
+    background: var(--neon-purple);
+    color: white;
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--neon-purple) 60%, transparent);
+    transform: translateY(-5px);
+}
+
+/* Form Side */
+.formSide {
+    flex: 1;
+    /* Animation */
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.6s ease-out 0.4s;
+}
+
+.slideLeft {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.formPanel {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 12px;
+    padding: 3rem;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.panelGlow {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: var(--neon-blue);
+    filter: blur(80px);
+    opacity: 0.15;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    color: var(--text-primary);
+    font-size: 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.inputLine {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--neon-blue);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--neon-blue);
+    border-radius: 4px;
+}
+
+.input:focus {
+    border-color: rgba(0, 240, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.input:focus+.inputLine {
+    width: 100%;
+}
+
+.submitBtn {
+    background: transparent;
+    color: var(--neon-magenta);
+    border: 1px solid var(--neon-magenta);
+    padding: 1rem;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btnGlow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 45, 149, 0.4), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+}
+
+.submitBtn:hover {
+    background: rgba(255, 45, 149, 0.1);
+    box-shadow: 0 0 20px rgba(255, 45, 149, 0.4);
+    color: white;
+}
+
+.submitBtn:hover .btnGlow {
+    left: 200%;
+    transition: left 0.8s ease-in-out;
+}
+
+.submitBtn.loading {
+    background: var(--neon-magenta);
+    color: white;
+    opacity: 0.8;
+    cursor: not-allowed;
+    animation: pulse 1.5s infinite;
+}
+
+.submitBtn.success {
+    background: var(--neon-green);
+    border-color: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+}
+
+.submitBtn.error {
+    background: transparent;
+    border-color: var(--anime-red, #E63946);
+    color: var(--anime-red, #E63946);
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.4);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.successBurst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.8);
+    animation: burst 0.8s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.8);
+    }
+
+    100% {
+        box-shadow: 0 0 0 30px transparent;
+    }
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 3rem 0;
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.footerLine {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .contactSection {
+        padding-top: 60px;
+    }
+
+    .sectionTitle {
+        font-size: 28px;
+    }
+
+    .contactWrapper {
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    .formPanel {
+        padding: 2rem 1.5rem;
+    }
+
+    .infoSide h3 {
+        font-size: 24px;
+    }
+}

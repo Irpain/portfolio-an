@@ -1,0 +1,191 @@
+.skillsSection {
+    padding: 100px 0;
+    min-height: 100vh;
+    position: relative;
+}
+
+.skillsContainer {
+    width: 100%;
+}
+
+.sectionTitle {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4rem;
+    text-align: center;
+    /* Animation */
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.6s ease-out;
+}
+
+.sectionTitle.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.bracket {
+    color: var(--neon-blue);
+}
+
+.slash {
+    color: var(--neon-magenta);
+}
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    position: relative;
+    /* Faint connecting lines behind cards could optionally go here */
+}
+
+/* Connect lines on desktop */
+@media (min-width: 1024px) {
+    .cardsGrid::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+        z-index: 0;
+    }
+}
+
+.skillCard {
+    background: var(--bg-surface);
+    border: 1px solid color-mix(in srgb, var(--card-accent) 15%, transparent);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    /* Animation */
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.cardVisible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.skillCard:hover {
+    transform: translateY(-8px);
+    border-color: var(--card-accent);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px color-mix(in srgb, var(--card-accent) 10%, transparent);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.orb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.skillCard:hover .orb {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+.cardHeader h3 {
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.skillsList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.skillItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skillInfo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.skillCard:hover .skillInfo {
+    color: var(--text-primary);
+}
+
+.progressBarBg {
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progressBarFill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+/* Shine effect on progress bar */
+.progressBarFill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@media (max-width: 768px) {
+    .skillsSection {
+        padding: 60px 0;
+    }
+
+    .sectionTitle {
+        font-size: 28px;
+        margin-bottom: 2rem;
+    }
+
+    .cardsGrid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .skillCard {
+        padding: 1.5rem;
+    }
+}

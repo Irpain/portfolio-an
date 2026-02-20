@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Orbitron, Rajdhani, Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -42,6 +43,7 @@ export default function RootLayout({
         <div className="bg-grid"></div>
         <div className="bg-halftone"></div>
         {children}
+        <Analytics />
       </body>
     </html>
   );
